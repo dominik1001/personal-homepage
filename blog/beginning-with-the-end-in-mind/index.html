@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beginning With The End In Mind · Dominik Grusemann</title>
+<meta name="description" content="What TDD, acceptance criteria and lean startup analytics have in common: they all apply Stephen R. Covey’s habit “Begin With The End In Mind” to engineering.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Beginning With The End In Mind">
+<meta property="og:description" content="What TDD, acceptance criteria and lean startup analytics have in common.">
+<meta property="og:url" content="https://dominik1001.de/blog/beginning-with-the-end-in-mind/">
+<style>
+  :root { color-scheme: light dark; --bg: #fafaf9; --fg: #1c1c1a; --text: #2a2a27; --muted: #6e6e69; --line: #e2e2dd; --thumb: #e8e8e4; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #121211; --fg: #e8e8e4; --text: #d8d8d3; --muted: #9a9a95; --line: #2c2c2a; --thumb: #242422; } }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 640px; margin: 0 auto; padding: 64px 20px 96px; }
+  a { color: var(--fg); transition: color .15s; }
+  a:hover, a:focus-visible { color: var(--muted); }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: var(--muted); letter-spacing: .02em; }
+  .crumbs a, footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; }
+  .crumbs a:hover, .crumbs a:focus-visible, footer a:hover, footer a:focus-visible { color: var(--fg); }
+  header { margin: 32px 0; display: flex; flex-direction: column; gap: 14px; }
+  .meta { color: var(--muted); font-size: 13px; }
+  .meta a { color: var(--muted); }
+  h1 { margin: 0; font-size: 36px; line-height: 1.12; font-weight: 600; letter-spacing: -0.8px; }
+  figure { margin: 0 0 40px; }
+  figure img { width: 100%; height: auto; aspect-ratio: 7 / 4; object-fit: cover; border-radius: 8px; display: block; background: var(--thumb); }
+  figcaption { margin-top: 10px; color: var(--muted); font-size: 13px; }
+  .body { font-size: 17px; line-height: 1.65; color: var(--text); display: flex; flex-direction: column; gap: 20px; }
+  .body p, .body ul { margin: 0; }
+  .body ul { padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+  .body h2 { margin: 20px 0 0; font-size: 21px; line-height: 1.3; font-weight: 600; letter-spacing: -0.2px; color: var(--fg); }
+  .body .question { font-size: 21px; line-height: 1.45; color: var(--fg); padding: 4px 0; }
+  .body .note { margin-top: 12px; font-size: 14px; line-height: 1.55; color: var(--muted); font-style: italic; }
+  .meta .tag { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
+  .meta .tag:hover, .meta .tag:focus-visible { color: var(--fg); }
+  .body figure { margin: 8px 0; }
+  .body figure img { aspect-ratio: auto; object-fit: contain; background: none; }
+  .body .logo img { width: 160px; }
+  .body blockquote { margin: 0; font-size: 21px; line-height: 1.45; color: var(--fg); padding: 4px 0; }
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  @media (max-width: 520px) { h1 { font-size: 30px; } }
+</style>
+</head>
+<body>
+  <main>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Dominik Grusemann</a>
+      <span aria-hidden="true">/</span>
+      <a href="/blog/">Blog</a>
+    </nav>
+    <article>
+      <header>
+        <span class="meta"><time datetime="2015-02-22">22 Feb 2015</time> · 3 min read · <a class="tag" href="/blog/?tag=tech">Tech</a> · Originally published on Inspirations for Life</span>
+        <h1>Beginning With The End In Mind</h1>
+      </header>
+      <div class="body">
+        <p>What does <a href="https://en.wikipedia.org/wiki/Test-driven_development">test-driven development</a> (TDD), <a href="https://www.boost.co.nz/blog/2010/09/acceptance-criteria/">acceptance criteria</a> of user stories and drawing a line in the sand of <a href="https://leananalyticsbook.com/the-lean-enterprise-experiment-canvas/">lean startup analytics</a> all have in common?</p>
+        <p>They are all engineering/product development applications of Stephen R. Covey’s habit “Begin With The End In Mind” of his famous and highly recommendable book “<a href="https://www.amazon.de/dp/1416502491">The 7 Habits of Highly Effective People</a>”. Every method forces you to think upfront about when your end product is considered to be a success.</p>
+        <p>Whereas Stephen R. Covey’s approach relates more to personal development, I have come to the strong belief that this is also a very important method in engineering and every structured approach of achieving something.</p>
+
+        <h2>But why is beginning with the end in mind so important?</h2>
+        <p>In general it is highly important because it forces you to think about the <strong>what</strong> before thinking or even getting lost in thinking about the <strong>how</strong>. Or as Covey puts it:</p>
+        <blockquote>“It is possible to be busy, very busy, without being very effective.”</blockquote>
+        <p>In other words if you start doing something without thinking clearly about the end result you could be very efficient without being effective at all.</p>
+
+        <h2>Example?</h2>
+        <p>Have you ever attended a meeting which didn’t have a clear goal ending up jumping from one topic to another and having no result at all?</p>
+        <p>Have you ever started a task ending up not finishing it completely because you didn’t know when it is considered to be completed and doing something else seemed more important than thinking about when the task is considered to be finished?</p>
+        <p>Have you ever developed a system ending up in a system which was rejected by its potential customers because you did not have a working feedback cycle including clear criteria when a customer experiment is considered to be successful?</p>
+        <p>Have you ever written a piece of software and you didn’t know what it was supposed to do ending up not understanding it any more a couple of weeks after writing it and throwing it away completely?</p>
+
+        <h2>So what to do?</h2>
+        <p>The idea is to have the goal in mind including very specific ways of determining when this goal is reached. The <a href="https://en.wikipedia.org/wiki/SMART_criteria">SMART criteria</a> can give you good guidance on how this can be done.</p>
+        <p>For example in TDD you are forced to make very specific testable assumptions (called assertions) about your code before writing the code itself. Acceptance criteria of user stories behave the same way in regard to new features of a product. You define upfront when something is considered to be successful without even thinking and possibly getting lost in how to achieve that. Drawing a line in the sand when conducting customer experiments helps you to clearly and objectively find out what the customers think about your product and what steps to take next.</p>
+
+        <h2>Be careful</h2>
+        <p>Whereas TDD forces you to make testable assumptions, other methods don’t necessarily do that. That is why you have to make sure to establish a measurable goal to determine success or failure. Otherwise you will either end up not reaching any goal at all (e.g. <a href="https://en.wikipedia.org/wiki/Feature_creep">feature creep</a>) or you will end up accepting something as a success which actually is not (<a href="https://en.wikipedia.org/wiki/Confirmation_bias">confirmation bias</a>).</p>
+        <p class="note">First published in February 2015 on Inspirations for Life, my blog from 2014 to 2017. Republished here unchanged, apart from typos and dead links.</p>
+      </div>
+    </article>
+    <footer>
+      <a href="/blog/">← All posts</a>
+      <a href="/talks/">Talks &amp; videos →</a>
+    </footer>
+  </main>
+</body>
+</html>

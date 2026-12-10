@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9 Steps How Your Company Will Become A Better Software Company · Dominik Grusemann</title>
+<meta name="description" content="Nine questions in the style of the Joel Test to check how well your company develops innovative software-intensive systems: autonomy, mastery, purpose, fast feedback, tools, CI, quality, automation and metrics.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="9 Steps How Your Company Will Become A Better Software Company">
+<meta property="og:description" content="Nine questions in the style of the Joel Test to check how well your company develops software.">
+<meta property="og:image" content="https://dominik1001.de/blog/images/better-software-company.webp">
+<meta property="og:url" content="https://dominik1001.de/blog/better-software-company/">
+<style>
+  :root { color-scheme: light dark; --bg: #fafaf9; --fg: #1c1c1a; --text: #2a2a27; --muted: #6e6e69; --line: #e2e2dd; --thumb: #e8e8e4; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #121211; --fg: #e8e8e4; --text: #d8d8d3; --muted: #9a9a95; --line: #2c2c2a; --thumb: #242422; } }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 640px; margin: 0 auto; padding: 64px 20px 96px; }
+  a { color: var(--fg); transition: color .15s; }
+  a:hover, a:focus-visible { color: var(--muted); }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: var(--muted); letter-spacing: .02em; }
+  .crumbs a, footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; }
+  .crumbs a:hover, .crumbs a:focus-visible, footer a:hover, footer a:focus-visible { color: var(--fg); }
+  header { margin: 32px 0; display: flex; flex-direction: column; gap: 14px; }
+  .meta { color: var(--muted); font-size: 13px; }
+  .meta a { color: var(--muted); }
+  h1 { margin: 0; font-size: 36px; line-height: 1.12; font-weight: 600; letter-spacing: -0.8px; }
+  figure { margin: 0 0 40px; }
+  figure img { width: 100%; height: auto; aspect-ratio: 7 / 4; object-fit: cover; border-radius: 8px; display: block; background: var(--thumb); }
+  figcaption { margin-top: 10px; color: var(--muted); font-size: 13px; }
+  .body { font-size: 17px; line-height: 1.65; color: var(--text); display: flex; flex-direction: column; gap: 20px; }
+  .body p, .body ul { margin: 0; }
+  .body ul { padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+  .body h2 { margin: 20px 0 0; font-size: 21px; line-height: 1.3; font-weight: 600; letter-spacing: -0.2px; color: var(--fg); }
+  .body .question { font-size: 21px; line-height: 1.45; color: var(--fg); padding: 4px 0; }
+  .body .note { margin-top: 12px; font-size: 14px; line-height: 1.55; color: var(--muted); font-style: italic; }
+  .meta .tag { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
+  .meta .tag:hover, .meta .tag:focus-visible { color: var(--fg); }
+  .body figure { margin: 8px 0; }
+  .body figure img { aspect-ratio: auto; object-fit: contain; background: none; }
+  .body .logo img { width: 160px; }
+  .body blockquote { margin: 0; font-size: 21px; line-height: 1.45; color: var(--fg); padding: 4px 0; }
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  @media (max-width: 520px) { h1 { font-size: 30px; } }
+</style>
+</head>
+<body>
+  <main>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Dominik Grusemann</a>
+      <span aria-hidden="true">/</span>
+      <a href="/blog/">Blog</a>
+    </nav>
+    <article>
+      <header>
+        <span class="meta"><time datetime="2016-01-02">2 Jan 2016</time> · 13 min read · <a class="tag" href="/blog/?tag=tech">Tech</a> · Originally published on Inspirations for Life</span>
+        <h1>9 Steps How Your Company Will Become A Better Software Company</h1>
+      </header>
+      <div class="body">
+        <figure>
+          <a href="../images/better-software-company.webp"><img src="../images/better-software-company.webp" alt="A two-sided cartoon. Left, in grey: a factory-like office with a boss portrait, a broken QA department door, labelled architect, analyst, developer and tester at separate desks, and a boss pointing at a complicated process chart. Right, in color: a friendly office with a customer portrait, a screen saying all systems up and all tests passed, a reading group poster, a task board with To Do, Doing and Done, and a mixed team working together." width="1600" height="1083"></a>
+          <figcaption>The old way and the better way. Illustration commissioned for this article in 2016.</figcaption>
+        </figure>
+        <p>To become a better software company is invaluable for almost every company these days. In his Wall Street Journal <a href="https://a16z.com/why-software-is-eating-the-world/">article</a> “Why Software Is Eating The World” from 2011, Marc Andreessen laid out the basic reasons and examples why software is becoming the major driver in almost every industry. Over four years later, the article has not lost any of its relevance, quite the contrary. It is truer than ever as the following quote by Tom Goodwin reveals.</p>
+        <blockquote>Uber, the world’s largest taxi company, owns no vehicles.<br>
+          Facebook, the world’s most popular media owner, creates no content.<br>
+          Alibaba, the most valuable retailer, has no inventory.<br>
+          And Airbnb, the world’s largest accommodation provider, owns no real estate.<br>
+          Something interesting is happening.</blockquote>
+        <p>Every company in formerly software-free industries has to learn how to do software or, in other words, how to develop <strong>innovative software-intensive systems</strong>. In the last five years, I had the opportunity to develop several mobile applications and web-based client-server applications within our former startup and develop embedded safety-critical advanced driver’s assistance systems for BMW at the same time. One of the things that struck me most was that the basic rules for how to develop <strong>any innovative software-intensive system</strong> are always the same.</p>
+        <p>These basic rules can be your <strong>9 concrete steps to become a better software company</strong>, if you want to reach the following goals:</p>
+        <ul>
+          <li>developing innovative software-intensive systems fast and shipping them continuously (<strong>on time</strong>),</li>
+          <li>developing it while being cost saving (<strong>on budget</strong>),</li>
+          <li>satisfying the customer (<strong>with high functional or outer quality</strong>),</li>
+          <li>being fit for the future (<strong>with high inner or structural quality</strong>),</li>
+          <li>becoming better over time (<strong>continuous improvement</strong>),</li>
+          <li>and having fun in doing so.</li>
+        </ul>
+        <p>The 9 concrete steps I am proposing are posed as questions, just like in the well-known <a href="https://www.joelonsoftware.com/2000/08/09/the-joel-test-12-steps-to-better-code/">Joel Test</a>.</p>
+        <p><em>Please be reminded</em>: this list focuses on efficiency (<em>doing things right</em>) rather than effectiveness (<em>doing the right things</em>). Also, most of these questions do not have a discrete “<em>yes</em>” or “<em>no</em>” answer. By evaluating your company or team, you will most likely find yourself on a continuous spectrum ranging from “<em>Yes, we’re doing it 100% right</em>” to “<em>No, we’re not doing that at all</em>”.</p>
+
+        <h2>0x1. Autonomy: Do you work in cross-functional self-organizing teams with shared artifacts?</h2>
+        <p>In order to be able to develop small- and large-scale systems, your whole business should evolve around cross-functional and self-organizational teams. <strong>Cross-functional</strong> means that your team has all the abilities that it takes to develop the system from end-to-end. This usually means that you have your requirements analysts, your software developers, your software architects and your testers in the same team. Within the team, all created artifacts should be reviewed and shared (<em>common ownership</em>), resulting in higher quality artifacts, fewer workarounds and a higher <a href="https://en.wikipedia.org/wiki/Bus_factor">bus factor</a>. Of course there are limits to this approach and scaling this approach is not easy, however putting a lot of effort into making this possible is worth it. Developing innovative software-intensive systems requires very creative work and is neither outsourceable nor a conveyor belt job that can be done by the rules of <a href="https://en.wikipedia.org/wiki/Scientific_management">Taylorism</a>. The team should be <strong>self-organized</strong>, meaning they can make their own decisions without asking for permission, are responsible for how they work and for the outcome. Also they should pull their work without pressure from the outside and <strong>share useful information</strong> with each other and the whole company (<em>think wiki, task boards, information radiators</em>). Most importantly, the team should be <strong>co-located</strong> and have the opportunities to collaborate closely together or work quietly and undisturbed when needed.</p>
+
+        <h2>0x2. Mastery: Is technical excellence and technical progress part of your business?</h2>
+        <p>The single most important factor for good software engineering is simply to have <strong>good software engineers</strong>. Every member of your teams should be <strong>selected carefully</strong> with regard to his (learning) abilities and his willingness to learn more. Testing these skills should be part of your interview process and advancing these skills should be part of your company culture (<em>think technical and personal training, onboarding programs, mentorships, reading groups, brown bags, conferences, community meetings, coding dojos, fedex days</em>). A tester should know what a good test case looks like, a requirements analyst knows that requirements and testing should go hand in hand, an architect knows how to build the right software abstractions, a software engineer knows what maintainable code looks like, and everybody tries to be on track with new developments in the field. Notice that the mentioned roles do not necessarily have to be filled by different people. The basis for mastering the development of complex software-intensive systems independent of your role very often lies in the principles of <a href="https://en.wikipedia.org/wiki/KISS_principle">KISS</a>, <a href="https://en.wikipedia.org/wiki/Don%27t_repeat_yourself">DRY</a>, <a href="https://en.wikipedia.org/wiki/You_aren%27t_gonna_need_it">YAGNI</a>, <a href="https://en.wikipedia.org/wiki/Separation_of_concerns">SoC</a> and <a href="https://en.wikipedia.org/wiki/Single_responsibility_principle">SRP</a>. The big difference is that making it work is not at all the same as making it good. Making it good is an essential investment in your company’s future.</p>
+
+        <h2>0x3. Purpose: Do people know what they are working on and is everybody involved in the development loop?</h2>
+        <p>It is essential that people on the development team <strong>understand what they are working on</strong> and what the <strong>benefits for the involved stakeholders</strong> (e.g. customers) are. The best way to do that is <a href="https://en.wikipedia.org/wiki/Eating_your_own_dog_food"><strong>eating your own dog food</strong></a>, meaning that everybody should be able to experience the product in development. Other means to do that include (good!) mission statements, a clear product vision, release goals, sprint goals and user stories. Requirements should not just be handed to the development team, the development team should be included in the process of gathering requirements, understanding the <strong>problem</strong> and engineering the <strong>solution</strong>. The key to success is <strong>more communication</strong> and <strong>less documentation</strong>. The best way to document requirements is in the form of <a href="https://en.wikipedia.org/wiki/Specification_by_example">executable requirements</a>. That way the specification stays up to date, is a living document and has few chances to become obsolete or inconsistent with the code. Also, this method automatically ensures that requirements are documented in a lean manner. Still, always make sure to include rationales in your artifacts. In addition to requirements engineering going hand in hand with testing, operations should go hand in hand with development (DevOps). Only by closing the gap between development and operations you can deploy faster, fix bugs faster and close your customer feedback loop.</p>
+        <p class="question">Please note how the first three items resemble <a href="https://www.ted.com/talks/dan_pink_the_puzzle_of_motivation">Daniel Pink’s key factors of motivation</a>: <strong>autonomy</strong>, <strong>mastery</strong> and <strong>purpose</strong>. Coincidence?</p>
+
+        <h2>0x4. Fast Feedback: Do you have short round-trip cycles between idea, implementation, testing, deployment, operations and feedback?</h2>
+        <p>If you want to measure how efficient your product development process is, this is the single most important metric you can get: How long does it take your team to get from an idea to a working new feature in your end product to customer feedback about that new feature? We all know that we’re dealing with highly complex software systems with changing requirements that cannot be governed by waterfall-like processes, so you have to enable your team to get fast feedback. A prerequisite to having short round-trip cycles is that you work in <strong>small prioritized batches</strong> with value for the customer. This gives you the opportunity of getting feedback faster. The smaller your batches are, the faster you can test them, the faster you can ship them and the faster you get feedback. Also, smaller batches are way easier to handle. If you’re doing too much at once, you will get more integration problems and bugs, it’ll be hard to figure out where the problem is buried and you will fail to have running software. At the end of the day you will fall behind your schedule. When prioritizing the batches, don’t forget Joel Spolsky’s rule of first fixing important defects before implementing new features. Before starting to work on the batches, make yourself aware of when the batch is considered to be done (<a href="https://www.leadingagile.com/2014/09/acceptance-criteria/">acceptance criteria</a>) and when working on the batches, don’t forget Kanban’s rule of limiting your work in progress: stop starting, start finishing!</p>
+        <p><em>Remark</em>: When you think about short round-trip cycles, also think about the first round-trip cycle of a new developer. How easily is she able to set up her development machine? This task can be automated.</p>
+
+        <h2>0x5. Likable Assistance: Do your tools, processes and workflows support these short round-trip cycles?</h2>
+        <p>Joel Spolsky coined it that way: “<em>Do you have the best tools money can buy?</em>”. I want to get a little bit further by expanding this rule not only to tools, but also to processes and workflows. The question here is basically: Do your tools, processes and workflow support your team members in doing a good job and being able to concentrate on valuable tasks instead of supervising them? A requirements management tool that takes several minutes to start is not an eligible tool that supports short round-trip cycles. The Apple App Store review process is not an eligible process that supports short round-trip cycles. Processes and workflows that are made by externals (not part of the development team) are very often not tailored to those who use them. Therefore always make sure that the team itself owns its processes, workflows and tools and when changing workflows and processes follow the same rule of using small batch sizes like for changing your software.</p>
+        <p>Another way to coin this question is simply to ask if your employees <strong>like</strong> to use the tools, workflows and processes or do they feel like they just <strong>have</strong> to use them. Also you should appreciate the special needs of software engineers like choosing their own hardware.</p>
+
+        <h2>0x6. Continuous Integration: Do you have a continuous integration system with dependency management and a high coverage of automated test cases?</h2>
+        <p>Fortunately, nowadays the term <strong>continuous integration (CI)</strong> cannot be overlooked any more if you’re doing serious software development. Continuous integration means that every developer commits her changes on a regular basis (<em>think daily</em>) and a continuous integration system builds your whole software product, runs quality checks and provides fast feedback to the developer. More sophisticated CI systems are aware of dependencies within your software and can decide by themselves not only which builds are necessary to rerun but also which test suites and test cases. CI systems need to be able to reproduce all builds and your build management needs to be able to tell you exactly which <strong>features</strong>, <strong>bug fixes</strong> and <strong>known issues</strong> are in your software release (<strong>release notes</strong>). The more complex your software-intensive system is, the higher the need for a lot of automated testing on all levels (<em>unit, integration and functional testing</em>). Advanced continuous integration systems keep your application in a state where it is always able to deploy into production. This is called <strong>continuous delivery</strong> and when you’ve automated continuous delivery, you have reached the highest level called <strong>continuous deployment</strong>.</p>
+
+        <h2>0x7. Building Quality In: Do you build quality in and follow the Boy Scout Rule? Do you refactor on a regular basis?</h2>
+        <p>Building in quality is essential in today’s complex software systems, because quality cannot simply be checked after the fact. Use test-driven development on both unit and functional levels and make sure that testing is not only done by testers but by <strong>everybody</strong> on the team. And of course automated testing is just one part of your quality assurance method (think <em>peer reviews, static code analysis, coding conventions, design principles</em> and <em>manual testing</em>). Make sure to use an <strong>appropriate mixture</strong> of them and use them as early as possible in your development process. Furthermore, quality should not only be built in but also improved every time you’re working on a part of the system. Following the Boy Scout Rule (<em>leave the code better than you found it</em>) not only on a small scale, but also on larger scales should be common among all your engineers. Make sure that your <strong>architecture</strong>, <strong>tools</strong> and <strong>processes</strong> support <strong>refactorings</strong> and responding quickly to changing requirements and conditions and that refactoring is an ongoing activity in your development process.</p>
+        <p><em>Remark 1</em>: Big architecture refactorings should also be split into small incremental tasks, otherwise you’re running into the same risks already mentioned in 0x4 Fast Feedback: introducing hard-to-find bugs, integration risks and falling behind the schedule.</p>
+        <p><em>Remark 2</em>: Don’t fall into the trap of <strong>premature optimization</strong>. Only refactor when it is really needed.</p>
+        <p><em>Remark 3</em>: This rule can and should be bent, if you’re working on a system whose future is uncertain. Refactoring and building a lot of quality into a product without a user base (<em>think prototypes, MVPs, startup products, etc.</em>) is one form of premature optimization and can be a serious waste of your resources. The appropriate mixture for an early phase product, where the product risk is very high, can be only manual testing. Once you know you’re building the right product you can still catch up with your quality assurance methods. Still, make sure to do so. See <a href="https://paulgraham.com/ds.html">Do Things That Don’t Scale</a>.</p>
+
+        <h2>0x8. Automation: Is automation and continuous improvement part of your daily business?</h2>
+        <p>Good software engineers get bored quickly if they have to do tasks that can be automated. Don’t waste precious engineering time doing things manually, which can be automated. Give your employees the time to automate and improve the work they are doing on a small basis. That gives your teams more time to work on the actual product in the long run. The same applies for continuous improvement of the company on bigger scales. Do your development team and the supporting organization have an established <strong>continuous improvement</strong> process? Does everybody care about how to improve? Are development obstacles (impediments) removed in a quick manner?</p>
+
+        <h2>0x9. Metrics: Can you measure the outcome and reproduce the behavior of your software product?</h2>
+        <p>Last but not least, without being able to reproduce the behavior of your software and without being able to objectively define and measure if you’ve solved your stakeholders’ problems or fulfilled your stakeholders’ needs, you’re flying blindfolded. Ask yourself if you can express the success of your software product in numbers? Do you have measurements in place on how to <strong>easily reproduce</strong> and <strong>visualize</strong> the behavior of your software product? Use instrumentation in your software to get the numbers you need.</p>
+
+        <h2>0x2D: Is software development (considered to be) a key factor to your company’s success?</h2>
+        <p>Summing it up, in the end it all comes down to the question of whether you and your company appreciate <strong>software development</strong> as an <strong>essential part</strong> of your <strong>core business</strong> or in other words if you have a good <strong>software engineering culture</strong>. Make sure that people who do not have traditional software engineering roles but work closely together with software engineering (<em>think project managers, management in general</em>) have hands-on experience in software development.</p>
+        <p><em>Please be advised</em>: These rules apply to <strong>every team</strong> and <strong>every company</strong> involved in the development of your product. A chain is only as strong as its weakest link.</p>
+
+        <h2>Further reading</h2>
+        <ul>
+          <li>The <a href="https://agilemanifesto.org/principles.html">Agile Manifesto</a></li>
+          <li><a href="https://www.amazon.de/dp/0996128107">The Effective Engineer</a>, Edmund Lau</li>
+          <li><a href="https://www.amazon.de/dp/1449302440">Team Geek: A Software Developer’s Guide to Working Well With Others</a>, Brian W. Fitzpatrick and Ben Collins-Sussman</li>
+          <li><a href="https://www.amazon.de/dp/184767769X">Drive: The Surprising Truth About What Motivates Us</a>, Daniel H. Pink</li>
+        </ul>
+
+        <h2>Acknowledgements</h2>
+        <p>Many thanks go to Brian Berenbach, Andreas Budde, Daniel Hoheisel, Tim Lantz, Moritz Prinz, Stefan Puchner and Joachim Schmidt for their useful feedback.</p>
+        <p class="note">First published in January 2016 on Inspirations for Life, my blog from 2014 to 2017. Republished here unchanged, apart from typos and dead links.</p>
+      </div>
+    </article>
+    <footer>
+      <a href="/blog/">← All posts</a>
+      <a href="/talks/">Talks &amp; videos →</a>
+    </footer>
+  </main>
+</body>
+</html>
