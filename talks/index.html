@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talks &amp; videos · Dominik Grusemann</title>
+<meta name="description" content="Recorded talks and videos by Dominik Grusemann.">
+<style>
+  :root { color-scheme: light dark; --bg: #fafaf9; --fg: #1c1c1a; --muted: #6e6e69; --thumb: #e8e8e4; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #121211; --fg: #e8e8e4; --muted: #9a9a95; --thumb: #242422; } }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: var(--bg);
+    color: var(--fg);
+    font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  main { width: 100%; max-width: 720px; padding: 64px 20px; box-sizing: border-box; }
+  a { color: var(--fg); transition: color .15s; }
+  a:hover, a:focus-visible { color: var(--muted); }
+  .back { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; letter-spacing: .02em; }
+  .back:hover, .back:focus-visible { color: var(--fg); }
+  h1 { font-size: 15px; font-weight: 500; letter-spacing: .02em; margin: 8px 0 20px; }
+  .filter { display: flex; flex-wrap: wrap; gap: 24px; margin-bottom: 28px; }
+  .filter[hidden] { display: none; }
+  .filter button { min-height: 44px; padding: 0; background: none; border: 0; font: inherit; letter-spacing: .02em; color: var(--muted); cursor: pointer; }
+  .filter button:hover, .filter button:focus-visible { color: var(--fg); }
+  .filter button[aria-pressed="true"] { color: var(--fg); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+  ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 32px; }
+  li { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 20px; }
+  li[hidden] { display: none; }
+  .year { width: 56px; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 1px; }
+  .thumb { display: block; flex: none; }
+  .thumb img { width: 144px; height: 81px; object-fit: cover; border-radius: 6px; display: block; background: var(--thumb); }
+  .text { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .title { font-size: 17px; font-weight: 500; text-decoration: none; letter-spacing: -0.1px; }
+  .summary { color: var(--muted); }
+  .meta { color: var(--muted); font-size: 13px; }
+  @media (max-width: 520px) { .year { display: none; } }
+</style>
+</head>
+<body>
+  <main>
+    <a class="back" href="/">← Dominik Grusemann</a>
+    <h1>Talks &amp; videos</h1>
+    <div class="filter" role="group" aria-label="Filter by type" hidden>
+      <button type="button" data-filter="all" aria-pressed="true">All 3</button>
+      <button type="button" data-filter="talk" aria-pressed="false">Talks 2</button>
+      <button type="button" data-filter="video" aria-pressed="false">Videos 1</button>
+    </div>
+    <ol>
+      <li data-kind="talk">
+        <span class="year">2026</span>
+        <a class="thumb" href="https://www.youtube.com/watch?v=iMZnd5ctIhs" tabindex="-1" aria-hidden="true"><img src="images/claude-code-for-everyone.jpg" alt="" width="144" height="81" loading="lazy"></a>
+        <div class="text">
+          <a class="title" href="https://www.youtube.com/watch?v=iMZnd5ctIhs">How does Claude Code work</a>
+          <span class="summary">How the agentic loop works: think, act, observe.</span>
+          <span class="meta">Talk · 23 Mar 2026 · 15 min · Claude Code for Everyone, Munich · English</span>
+        </div>
+      </li>
+      <li data-kind="video">
+        <span class="year">2025</span>
+        <a class="thumb" href="https://www.youtube.com/watch?v=OzgqQP-EYCs" tabindex="-1" aria-hidden="true"><img src="images/deutschland-vor-der-wahl.jpg" alt="" width="144" height="81" loading="lazy"></a>
+        <div class="text">
+          <a class="title" href="https://www.youtube.com/watch?v=OzgqQP-EYCs" lang="de">Deutschland vor der Wahl: Die 3 größten Probleme und wer sie lösen kann</a>
+          <span class="summary">A comparison of Germany’s biggest challenges and where the parties stand.</span>
+          <span class="meta">Video · Feb 2025 · 5 min · German</span>
+        </div>
+      </li>
+      <li data-kind="talk">
+        <span class="year">2017</span>
+        <a class="thumb" href="https://www.youtube.com/watch?v=Mm8QgfiBzVQ" tabindex="-1" aria-hidden="true"><img src="images/yoda-is-wrong.jpg" alt="" width="144" height="81" loading="lazy"></a>
+        <div class="text">
+          <a class="title" href="https://www.youtube.com/watch?v=Mm8QgfiBzVQ">Inspirations For Life: Yoda Is Wrong</a>
+          <span class="summary">Lessons from six years in industry, for students who had just started their studies.</span>
+          <span class="meta">Talk · 2017 · 24 min · Elitenetzwerk Bayern · English</span>
+        </div>
+      </li>
+    </ol>
+  </main>
+  <script>
+    const filter = document.querySelector(".filter");
+    const buttons = filter.querySelectorAll("button");
+    const items = document.querySelectorAll("li[data-kind]");
+    filter.hidden = false;
+    buttons.forEach((button) => button.addEventListener("click", () => {
+      const kind = button.dataset.filter;
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+      items.forEach((item) => { item.hidden = kind !== "all" && item.dataset.kind !== kind; });
+    }));
+  </script>
+</body>
+</html>
