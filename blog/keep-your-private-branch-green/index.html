@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keep your private branch green · Dominik Grusemann</title>
+<meta name="description" content="Why you should keep your private branch green, not only master: fast feedback, no collected mud, easier team takeover and no more “it runs on my machine”.">
+<link rel="canonical" href="https://medium.com/wayra-germany/keep-your-private-branch-green-f5fdc99b5fc9">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Keep your private branch green">
+<meta property="og:description" content="Why CI should serve your private branch too, not only master.">
+<meta property="og:image" content="https://dominik1001.de/blog/images/ci-build-history.webp">
+<meta property="og:url" content="https://dominik1001.de/blog/keep-your-private-branch-green/">
+<style>
+  :root { color-scheme: light dark; --bg: #fafaf9; --fg: #1c1c1a; --text: #2a2a27; --muted: #6e6e69; --line: #e2e2dd; --thumb: #e8e8e4; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #121211; --fg: #e8e8e4; --text: #d8d8d3; --muted: #9a9a95; --line: #2c2c2a; --thumb: #242422; } }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 640px; margin: 0 auto; padding: 64px 20px 96px; }
+  a { color: var(--fg); transition: color .15s; }
+  a:hover, a:focus-visible { color: var(--muted); }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: var(--muted); letter-spacing: .02em; }
+  .crumbs a, footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; }
+  .crumbs a:hover, .crumbs a:focus-visible, footer a:hover, footer a:focus-visible { color: var(--fg); }
+  header { margin: 32px 0; display: flex; flex-direction: column; gap: 14px; }
+  .meta { color: var(--muted); font-size: 13px; }
+  .meta a { color: var(--muted); }
+  h1 { margin: 0; font-size: 36px; line-height: 1.12; font-weight: 600; letter-spacing: -0.8px; }
+  figure { margin: 0 0 40px; }
+  figure img { width: 100%; height: auto; aspect-ratio: 7 / 4; object-fit: cover; border-radius: 8px; display: block; background: var(--thumb); }
+  figcaption { margin-top: 10px; color: var(--muted); font-size: 13px; }
+  .body { font-size: 17px; line-height: 1.65; color: var(--text); display: flex; flex-direction: column; gap: 20px; }
+  .body p, .body ul { margin: 0; }
+  .body ul { padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+  .body h2 { margin: 20px 0 0; font-size: 21px; line-height: 1.3; font-weight: 600; letter-spacing: -0.2px; color: var(--fg); }
+  .body .question { font-size: 21px; line-height: 1.45; color: var(--fg); padding: 4px 0; }
+  .body .note { margin-top: 12px; font-size: 14px; line-height: 1.55; color: var(--muted); font-style: italic; }
+  .meta .tag { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
+  .meta .tag:hover, .meta .tag:focus-visible { color: var(--fg); }
+  .body figure { margin: 8px 0; }
+  .body figure img { aspect-ratio: auto; object-fit: contain; background: none; }
+  .body .logo img { width: 160px; }
+  .body blockquote { margin: 0; font-size: 21px; line-height: 1.45; color: var(--fg); padding: 4px 0; }
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  @media (max-width: 520px) { h1 { font-size: 30px; } }
+</style>
+</head>
+<body>
+  <main>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Dominik Grusemann</a>
+      <span aria-hidden="true">/</span>
+      <a href="/blog/">Blog</a>
+    </nav>
+    <article>
+      <header>
+        <span class="meta"><time datetime="2020-03-31">31 Mar 2020</time> · 4 min read · <a class="tag" href="/blog/?tag=tech">Tech</a> · Originally published on <a href="https://medium.com/wayra-germany/keep-your-private-branch-green-f5fdc99b5fc9">Medium</a></span>
+        <h1>Keep your private branch green</h1>
+      </header>
+      <div class="body">
+        <p>Continuous Integration has been around for a while now and the tools around it with (close to) zero setup time as well as the processes have evolved a lot.</p>
+        <p>To bring everyone on the same page: When I talk about Continuous Integration (CI) in this article, I am talking about the practice of automating your quality tests including static code analysis and code coverage, integrating changes in small batches and receiving the state of your quality tests automatically, or in other words, keeping your branch green.</p>
+        <p>While nobody would even start a discussion these days why you should keep your master branch green, I am arguing that you should take care of your private branch in a similar manner when you are following a branch-based development process.</p>
+
+        <h2>Why?</h2>
+        <p>I was never a big fan of Jenkins except that it was better to have Jenkins than not having any CI system at all. However, what I have always liked about Jenkins is their logo. In my opinion, their logo perfectly captures the core of CI and the why behind keeping your private branch green:</p>
+        <p>CI is your personal as well as your team’s servant. Let’s explore 4 ways the CI can serve you.</p>
+        <figure class="logo">
+          <img src="../images/jenkins-logo.webp" alt="The Jenkins logo: a butler with a bow tie and a napkin over his arm." width="226" height="312" loading="lazy">
+          <figcaption>The Jenkins logo (CC 4.0)</figcaption>
+        </figure>
+
+        <h2>Fast Feedback</h2>
+        <p>Keeping your CI green gives you feedback about the state of the software in your development branch. Of course, you could run your automated quality tests locally, but running your tests locally is consuming too much time. You want somebody else to do it who can potentially do it faster and who can do it while you’re already proceeding. So run your affected unit tests locally, commit early and often and let the CI take care of the rest.</p>
+        <p>When I am in programming mode, I usually commit every 5–15 minutes. After committing I take a quick look at the CI and check if everything is still green. If not, I will fix it and only after fixing the issue, I will continue with the problem at hand. (To keep the git history clean and not have too many commits, you can squash merge.)</p>
+        <figure>
+          <img src="../images/ci-build-history.webp" alt="A CI build history: a long list of successful builds with one failed build in between." width="720" height="498" loading="lazy">
+          <figcaption>The CI as your servant</figcaption>
+        </figure>
+
+        <h2>Avoid Collecting Mud</h2>
+        <p>All of us have been there and I’ve come to the conclusion it’s a little bit like the hot stove. You have to get burned yourself.</p>
+        <p>You are in deep programming mode tackling the problem at hand and you notice that you have broken your build elsewhere in the code. You are thinking:</p>
+        <blockquote>That is not important right now. I can fix this later.</blockquote>
+        <p>This even “works out” in most of the cases even though you are already saying goodbye to fast feedback and this way of working will make you slower.</p>
+        <p>However, sometimes sh*t hits the fan and you’re collecting mud (quality issues) all along the way. Because you start ignoring the CI (it’s red anyway) and you only realize in the end that you’ve broken much more than you thought. We all know how painful it will be to clean up the mess now.</p>
+
+        <h2>Easier Team Takeover</h2>
+        <p>Let’s assume you end up in exactly the mentioned situation of having collected a lot of quality issues on the way and it’s the end of the day. You’re telling to yourself, I will fix this first thing tomorrow morning. Best case scenario you wake up the next day, it will take you quite some time to get all necessary information back into your working memory and you fix all the issues.</p>
+        <p>Worst-case scenario: You wake up the next day feeling sick and a colleague of you will have to take over because the story needs to be finished. Would you happily take over a red branch with obvious quality issues from a colleague of yours?</p>
+
+        <h2>Avoid “It Runs On My Machine”</h2>
+        <p>It’s our favorite excuse when somebody reports a bug. And for a reason. Very often it does run well on our own machines. However, very often it does not run on other machines and your CI is the first guard to watch out that it potentially also works on other machines. And as said before, you want to have this feedback as early as possible to not having to clean up in the very end.</p>
+
+        <h2>Servus CI</h2>
+        <p>In Bavaria and many other regions around southern Germany, Servus is a very common greeting and it originally translates to</p>
+        <blockquote>Your most humble servant.</blockquote>
+        <p>Receiving fast feedback, avoiding collecting mud on the way, making team takeover easier and not falling into the developer trap that it only runs on your machine are my top 4 reasons to make CI my most humble servant.</p>
+        <p>But of course, this only works, when your branch is green so please keep it that way! 😀 ✅</p>
+        <p class="note">Dominik is a co-founder and CTO of Chatchamp. He is enthusiastic about software engineering and has worked for Siemens, IBM, and BMW before founding his own company.</p>
+      </div>
+    </article>
+    <footer>
+      <a href="/blog/">← All posts</a>
+      <a href="/talks/">Talks &amp; videos →</a>
+    </footer>
+  </main>
+</body>
+</html>

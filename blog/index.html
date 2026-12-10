@@ -35,7 +35,22 @@
   .read span { color: var(--muted); }
   .meta a { color: var(--muted); }
   .meta a:hover, .meta a:focus-visible { color: var(--fg); }
-  @media (max-width: 520px) { h2 { font-size: 32px; } }
+  .filter { display: flex; flex-wrap: wrap; gap: 24px; margin: -16px 0 28px; }
+  .filter[hidden], [data-tags][hidden] { display: none; }
+  .filter button { min-height: 44px; padding: 0; background: none; border: 0; font: inherit; letter-spacing: .02em; color: var(--muted); cursor: pointer; }
+  .filter button:hover, .filter button:focus-visible { color: var(--fg); }
+  .filter button[aria-pressed="true"] { color: var(--fg); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+  .meta .tag { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
+  .meta .tag:hover, .meta .tag:focus-visible { color: var(--fg); }
+  .posts { list-style: none; margin: 64px 0 0; padding: 0; display: flex; flex-direction: column; gap: 32px; }
+  .posts li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; padding-top: 28px; border-top: 1px solid var(--line); }
+  .posts .date { width: 96px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .posts .text { flex: 1 1 320px; max-width: 640px; display: flex; flex-direction: column; gap: 6px; }
+  .posts h3 { margin: 0; font-size: 20px; line-height: 1.25; font-weight: 600; letter-spacing: -0.2px; }
+  .posts h3 a { text-decoration: none; }
+  .solo-hidden .posts { margin-top: 0; }
+  .solo-hidden .posts li:first-child { border-top: 0; padding-top: 0; }
+  @media (max-width: 520px) { h2 { font-size: 32px; } .posts .date { width: auto; } }
 </style>
 </head>
 <body>
@@ -44,10 +59,15 @@
       <h1>Blog</h1>
       <a class="home" href="/">Dominik Grusemann</a>
     </header>
-    <article>
+    <div class="filter" role="group" aria-label="Filter by tag" hidden>
+      <button type="button" data-filter="all" aria-pressed="true">All 2</button>
+      <button type="button" data-filter="politics" aria-pressed="false">Politics 1</button>
+      <button type="button" data-filter="tech" aria-pressed="false">Tech 1</button>
+    </div>
+    <article class="lead" data-tags="politics">
       <a class="cover" href="germanys-biggest-challenges-until-2042/" tabindex="-1" aria-hidden="true"><img src="images/reichstag-flooded.webp" alt="" width="1792" height="1024"></a>
       <div class="text">
-        <span class="meta"><time datetime="2024-11-19">19 Nov 2024</time> · 5 min read</span>
+        <span class="meta"><time datetime="2024-11-19">19 Nov 2024</time> · 5 min read · <a class="tag" href="?tag=politics">Politics</a></span>
         <h2><a href="germanys-biggest-challenges-until-2042/">Germany’s Biggest Challenges until 2042</a></h2>
         <blockquote>“In what kind of world do I want our son to grow up?”</blockquote>
         <p class="summary">Climate change, the rise of the far right and growing inequality: the three challenges I think matter most until our son comes of age.</p>
@@ -57,6 +77,42 @@
         </div>
       </div>
     </article>
+    <ol class="posts">
+      <li data-tags="tech">
+        <span class="date"><time datetime="2020-03-31">Mar 2020</time></span>
+        <div class="text">
+          <h3><a href="keep-your-private-branch-green/">Keep your private branch green</a></h3>
+          <p class="summary">Why CI should serve your private branch too, not only master: fast feedback, no collected mud, easier team takeover and no more “it runs on my machine”.</p>
+          <span class="meta">4 min read · <a class="tag" href="?tag=tech">Tech</a> · Originally on <a href="https://medium.com/wayra-germany/keep-your-private-branch-green-f5fdc99b5fc9">Medium</a></span>
+        </div>
+      </li>
+    </ol>
   </main>
+  <script>
+    const filter = document.querySelector(".filter");
+    const buttons = filter.querySelectorAll("button");
+    const posts = document.querySelectorAll("[data-tags]");
+    const lead = document.querySelector(".lead");
+    function show(tag) {
+      if (![...buttons].some((b) => b.dataset.filter === tag)) tag = "all";
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === tag)));
+      posts.forEach((p) => { p.hidden = tag !== "all" && !p.dataset.tags.split(" ").includes(tag); });
+      document.body.classList.toggle("solo-hidden", lead.hidden);
+    }
+    filter.hidden = false;
+    buttons.forEach((button) => button.addEventListener("click", () => {
+      const tag = button.dataset.filter;
+      history.replaceState(null, "", tag === "all" ? location.pathname : "?tag=" + tag);
+      show(tag);
+    }));
+    document.querySelectorAll(".meta .tag").forEach((link) => link.addEventListener("click", (event) => {
+      event.preventDefault();
+      const tag = new URL(link.href).searchParams.get("tag");
+      history.replaceState(null, "", "?tag=" + tag);
+      show(tag);
+      window.scrollTo({ top: 0 });
+    }));
+    show(new URLSearchParams(location.search).get("tag") || "all");
+  </script>
 </body>
 </html>
